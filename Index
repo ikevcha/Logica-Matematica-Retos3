@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Retos de lógica matemática resueltos en Kotlin.">
+<title>CodeQuest — Retos de Kotlin</title>
+<style>
+:root {
+  --bg:#090e1c;
+  --surface:#131b30;
+  --text:#eef3ff;
+  --muted:#9aa8c4;
+  --line:rgba(164,184,226,.15);
+  --cyan:#61e7e1;
+  --violet:#a78bfa;
+  --pink:#f08acb;
+  --green:#9be7b1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--text);
+ background:
+ radial-gradient(ellipse at 15% 0%,rgba(77,91,190,.22),transparent 34rem),
+ radial-gradient(ellipse at 90% 15%,rgba(35,190,183,.12),transparent 30rem),
+ var(--bg);
+ font-family:Inter,system-ui,sans-serif;line-height:1.6
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+.nav{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:22px 0;border-bottom:1px solid var(--line)
+}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800}
+.brand-mark{
+ width:38px;height:38px;display:grid;place-items:center;
+ border-radius:12px;color:#07131b;font-weight:900;
+ background:linear-gradient(135deg,var(--cyan),var(--violet))
+}
+.nav-links{display:flex;gap:20px;color:var(--muted);font-size:.9rem}
+.nav-links a:hover{color:var(--cyan)}
+.hero{
+ padding:85px 0 65px;
+ display:grid;grid-template-columns:1.35fr .65fr;gap:45px;align-items:center
+}
+.eyebrow{
+ display:inline-block;color:var(--cyan);font-size:.78rem;
+ font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+ border:1px solid rgba(97,231,225,.24);
+ background:rgba(97,231,225,.07);padding:7px 12px;border-radius:999px
+}
+h1{font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.065em;margin:22px 0}
+.gradient{
+ background:linear-gradient(90deg,var(--cyan),#a9a0ff 65%,var(--pink));
+ color:transparent;background-clip:text
+}
+.hero-copy{max-width:650px;color:var(--muted);font-size:1.08rem}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ border-radius:12px;padding:12px 18px;font-weight:750;
+ border:1px solid var(--line);transition:.2s
+}
+.btn-primary{
+ color:#07131b;background:linear-gradient(100deg,var(--cyan),#a7b4ff);border:0
+}
+.btn:hover{transform:translateY(-2px)}
+.cover-card{
+ margin-top:28px;padding:17px 19px;border-radius:16px;
+ border:1px solid rgba(97,231,225,.2);
+ background:linear-gradient(110deg,rgba(97,231,225,.08),rgba(167,139,250,.08));
+ display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center
+}
+.cover-label{color:var(--cyan);font-size:.7rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.cover-name{margin:5px 0 3px;font-weight:850}
+.cover-details{color:var(--muted);font-size:.82rem}
+.cover-code{color:var(--cyan);border:1px solid rgba(97,231,225,.25);padding:8px 11px;border-radius:10px}
+.hero-panel{
+ padding:25px;border-radius:24px;overflow:hidden;
+ border:1px solid var(--line);
+ background:linear-gradient(145deg,#1b2744,#0f1628);
+ box-shadow:0 22px 70px rgba(0,0,0,.28)
+}
+.panel-top{color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between}
+.terminal{
+ margin-top:22px;padding:17px;border-radius:14px;
+ background:#080d18;border:1px solid var(--line);
+ font:.88rem/1.9 ui-monospace,monospace
+}
+.dots{display:flex;gap:6px;margin-bottom:14px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#52617c}
+.comment{color:#7889a9}
+.kw{color:var(--violet)}
+.str{color:var(--green)}
+.fn{color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.035);border:1px solid var(--line);padding:12px;border-radius:13px}
+.stat strong{display:block;font-size:1.3rem}
+.stat small{color:var(--muted);font-size:.72rem}
+section{padding:45px 0}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:25px}
+.section-kicker{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+h2{margin:5px 0 0;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.045em}
+.section-desc{color:var(--muted);max-width:490px;margin:0;font-size:.93rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.card{
+ background:rgba(19,27,48,.82);border:1px solid var(--line);
+ border-radius:19px;padding:22px;transition:.22s
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(97,231,225,.38);box-shadow:0 22px 70px rgba(0,0,0,.28)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.number{
+ width:39px;height:39px;display:grid;place-items:center;border-radius:12px;
+ color:var(--cyan);background:rgba(97,231,225,.1);font-weight:850
+}
+.tag{
+ color:#c8baff;background:rgba(167,139,250,.12);
+ border:1px solid rgba(167,139,250,.2);padding:5px 9px;
+ border-radius:999px;font-size:.72rem;font-weight:750
+}
+.card h3{margin:18px 0 7px;font-size:1.24rem}
+.card p{color:var(--muted);margin:0;font-size:.91rem}
+.challenge{
+ margin-top:17px;padding:13px 14px;border-radius:12px;
+ background:rgba(255,255,255,.035);border-left:2px solid var(--cyan)
+}
+.challenge b{display:block;font-size:.78rem;margin-bottom:4px}
+.challenge span{color:#b4c0d8;font-size:.84rem}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.meta span{
+ color:var(--muted);font-size:.72rem;
+ border:1px solid var(--line);padding:4px 8px;border-radius:7px
+}
+.presentation{
+ padding:24px;border-radius:20px;border:1px solid var(--line);
+ background:linear-gradient(130deg,rgba(27,39,68,.78),rgba(15,22,40,.82))
+}
+.presentation h3{margin:0 0 9px;font-size:1.15rem}
+.presentation p{margin:0;color:var(--muted);font-size:.92rem}
+.present-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.present-meta span{border:1px solid var(--line);color:#c5d0e7;border-radius:8px;padding:5px 9px;font-size:.75rem}
+.example{
+ margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;
+ padding:25px;border-radius:20px;border:1px dashed rgba(240,138,203,.42);
+ background:linear-gradient(120deg,rgba(240,138,203,.08),rgba(167,139,250,.06))
+}
+.example h3{margin:13px 0 7px;font-size:1.35rem}
+.example p{color:var(--muted);margin:0;font-size:.9rem}
+.example-code{
+ align-self:center;padding:17px;border-radius:13px;background:#080d18;
+ border:1px solid var(--line);font:.83rem/1.8 ui-monospace,monospace;color:#b8c7e5
+}
+.good{color:var(--green)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-box{padding:22px;border:1px solid var(--line);background:var(--surface);border-radius:18px}
+.about-box h3{margin:0 0 8px}
+.about-box p{margin:0;color:var(--muted);font-size:.9rem}
+footer{margin-top:45px;border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:.82rem}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+code{color:var(--cyan);font-family:ui-monospace,monospace}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding-top:55px}
+ .section-head{display:block}
+ .section-desc{margin-top:10px}
+ .grid,.example,.about{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+ .container{width:calc(100% - 28px)}
+ .nav-links{gap:10px;font-size:.75rem}
+ .hero{padding-top:45px}
+ .stats{gap:6px}
+ .stat{padding:9px}
+}
+</style>
+</head>
+<body>
+
+<header class="container">
+<nav class="nav">
+<a class="brand" href="#inicio">
+<span class="brand-mark">&lt;/&gt;</span>
+<span>CodeQuest<span style="color:var(--cyan)">.</span></span>
+</a>
+<div class="nav-links">
+<a href="#presentacion">Presentación</a>
+<a href="#retos">Retos</a>
+<a href="#ejemplo">Ejemplo extra</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="container hero" id="inicio">
+<div>
+<span class="eyebrow">Proyecto académico · Lógica Matemática</span>
+<h1>Pequeños retos.<br><span class="gradient">Grandes soluciones.</span></h1>
+<p class="hero-copy">
+Una colección de ejercicios de lógica y programación resueltos en Kotlin.
+Cada reto propone un problema distinto y pone a prueba conceptos como funciones,
+arreglos, matrices, fechas y programación asíncrona.
+</p>
+
+<div class="cover-card">
+<div>
+<div class="cover-label">Presentado por</div>
+<div class="cover-name">Kevin Wilfrido Chavez Hernandez</div>
+<div class="cover-details">Lógica Matemática · IEU · Villahermosa</div>
+</div>
+<div class="cover-code">K015</div>
+</div>
+
+<div class="hero-actions">
+<a class="btn btn-primary" href="#retos">Explorar los retos ↓</a>
+<a class="btn" href="https://github.com/" target="_blank">Mi GitHub ↗</a>
+</div>
+</div>
+
+<aside class="hero-panel">
+<div class="panel-top"><span>kotlin_challenges.kt</span><span>● ● ●</span></div>
+<div class="terminal">
+<div class="dots"><i></i><i></i><i></i></div>
+<div class="comment">// Aprender resolviendo problemas</div>
+<div><span class="kw">fun</span> <span class="fn">resolverRetos</span>() {</div>
+<div>&nbsp;&nbsp;<span class="kw">val</span> lenguaje = <span class="str">"Kotlin"</span></div>
+<div>&nbsp;&nbsp;<span class="kw">val</span> practica = <span class="str">"constante"</span></div>
+<div>&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"¡A seguir aprendiendo!"</span></div>
+<div>}</div>
+</div>
+<div class="stats">
+<div class="stat"><strong>06</strong><small>Retos resueltos</small></div>
+<div class="stat"><strong>01</strong><small>Lenguaje</small></div>
+<div class="stat"><strong>∞</strong><small>Aprendizaje</small></div>
+</div>
+</aside>
+</section>
+
+<section class="container" id="presentacion">
+<article class="presentation">
+<div class="section-kicker">Presentación del proyecto</div>
+<h3>Retos de lógica y programación</h3>
+<p>
+Este proyecto reúne una serie de desafíos prácticos desarrollados como parte de la materia
+de Lógica Matemática. El objetivo es aplicar el razonamiento lógico y los fundamentos de
+programación para analizar problemas, diseñar soluciones y poner en práctica conceptos
+del lenguaje Kotlin.
+</p>
+<div class="present-meta">
+<span>Alumno: Kevin Wilfrido Chavez Hernandez</span>
+<span>Institución: IEU</span>
+<span>Campus: Villahermosa</span>
+<span>Grupo: K015</span>
+</div>
+</article>
+</section>
+
+<section class="container" id="retos">
+<div class="section-head">
+<div>
+<div class="section-kicker">Colección principal</div>
+<h2>Retos resueltos</h2>
+</div>
+<p class="section-desc">Seis ejercicios trabajados paso a paso. Cada reto presenta un problema distinto y una habilidad de programación.</p>
+</div>
+
+<div class="grid">
+
+<article class="card">
+<div class="card-top"><span class="number">01</span><span class="tag">Fechas y tiempo</span></div>
+<h3>Diferencia entre dos fechas</h3>
+<p>Calcular cuántos días hay entre dos fechas recibidas como texto con el formato <code>dd/MM/yyyy</code>.</p>
+<div class="challenge"><b>EL RETO</b><span>Validar ambas fechas, calcular la diferencia absoluta y lanzar una excepción si alguna fecha no es correcta.</span></div>
+<div class="meta"><span>String</span><span>LocalDate</span><span>Excepciones</span></div>
+</article>
+
+<article class="card">
+<div class="card-top"><span class="number">02</span><span class="tag">Cadenas de texto</span></div>
+<h3>Mayúscula al inicio de cada palabra</h3>
+<p>Recibir una cadena de texto y convertir la primera letra de cada palabra a mayúscula.</p>
+<div class="challenge"><b>EL RETO</b><span>Recorrer el texto carácter por carácter, detectar cuándo empieza una palabra y evitar métodos que resuelvan todo directamente.</span></div>
+<div class="meta"><span>String</span><span>Bucles</span><span>Caracteres</span></div>
+</article>
+
+<article class="card">
+<div class="card-top"><span class="number">03</span><span class="tag">Condicionales y arreglos</span></div>
+<h3>Carrera de obstáculos</h3>
+<p>Simular el recorrido de un atleta que debe correr en el suelo y saltar cuando encuentra una valla.</p>
+<div class="challenge"><b>EL RETO</b><span>Comparar cada acción con su tramo de pista. Si la acción es incorrecta, marcar el error con <code>x</code> o <code>/</code> y devolver si completó el recorrido.</span></div>
+<div class="meta"><span>Array</span><span>String</span><span>Condicionales</span></div>
+</article>
+
+<article class="card">
+<div class="card-top"><span class="number">04</span><span class="tag">Matrices y lógica</span></div>
+<h3>Analizador de tres en raya</h3>
+<p>Analizar un tablero de 3×3 con <code>X</code>, <code>O</code> y casillas vacías para determinar el resultado.</p>
+<div class="challenge"><b>EL RETO</b><span>Revisar filas, columnas y diagonales; validar la cantidad de símbolos y detectar tableros imposibles o con dos ganadores.</span></div>
+<div class="meta"><span>Matrices</span><span>Bucles</span><span>Validaciones</span></div>
+</article>
+
+<article class="card">
+<div class="card-top"><span class="number">05</span><span class="tag">Conversión de unidades</span></div>
+<h3>Convertidor a milisegundos</h3>
+<p>Recibir días, horas, minutos y segundos como números enteros y convertir todo a milisegundos.</p>
+<div class="challenge"><b>EL RETO</b><span>Transformar cada unidad con su equivalencia y sumar los resultados usando un tipo numérico que soporte cantidades grandes.</span></div>
+<div class="meta"><span>Int</span><span>Long</span><span>Operaciones</span></div>
+</article>
+
+<article class="card">
+<div class="card-top"><span class="number">06</span><span class="tag">Asincronía</span></div>
+<h3>Suma con espera asíncrona</h3>
+<p>Sumar dos números y entregar el resultado después de una cantidad de segundos indicada.</p>
+<div class="challenge"><b>EL RETO</b><span>Usar corrutinas para esperar sin bloquear el hilo y permitir que varias sumas se ejecuten al mismo tiempo.</span></div>
+<div class="meta"><span>Corrutinas</span><span>Suspensión</span><span>async / await</span></div>
+</article>
+
+</div>
+</section>
+
+<section class="container" id="ejemplo">
+<div class="section-head">
+<div><div class="section-kicker">Reto de muestra</div><h2>Un problema diferente</h2></div>
+<p class="section-desc">Un ejemplo adicional para mostrar otros desafíos de lógica. No forma parte de los seis ejercicios principales.</p>
+</div>
+
+<article class="example">
+<div>
+<span class="tag">Ejemplo · Cadenas de texto</span>
+<h3>Esto no es un anagrama</h3>
+<p>Crear una función que reciba dos palabras y determine si contienen exactamente las mismas letras, sin importar el orden. Por ejemplo, <code>roma</code> y <code>amor</code> sí son anagramas, pero <code>casa</code> y <code>caso</code> no.</p>
+<div class="meta"><span>Comparación</span><span>Strings</span><span>Ordenamiento</span></div>
+</div>
+<div class="example-code">
+<div>// Ejemplos de prueba</div>
+<div>sonAnagramas(<span class="good">"roma"</span>, <span class="good">"amor"</span>)</div>
+<div class="good">→ true</div>
+<br>
+<div>sonAnagramas(<span class="good">"casa"</span>, <span class="good">"caso"</span>)</div>
+<div class="good">→ false</div>
+</div>
+</article>
+</section>
+
+<section class="container" id="acerca">
+<div class="section-head">
+<div><div class="section-kicker">Sobre este repositorio</div><h2>Practicar para mejorar</h2></div>
+</div>
+<div class="about">
+<div class="about-box">
+<h3>¿Qué encontrarás aquí?</h3>
+<p>Ejercicios de programación enfocados en desarrollar el pensamiento lógico, practicar Kotlin y aprender a resolver situaciones usando diferentes herramientas del lenguaje.</p>
+</div>
+<div class="about-box">
+<h3>Tecnologías</h3>
+<p><strong>Kotlin</strong> para la resolución de los retos y <strong>HTML + CSS</strong> para presentar esta colección en una página web adaptable a computadoras y dispositivos móviles.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<span>Kevin Wilfrido Chavez Hernandez · IEU · K015</span>
+<span>Hecho para aprender, practicar y seguir mejorando.</span>
+</div>
+</footer>
+
+</body>
+</html>
