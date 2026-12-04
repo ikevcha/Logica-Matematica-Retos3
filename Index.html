@@ -3,191 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Retos de lógica matemática resueltos en Kotlin.">
+<meta name="description" content="Retos de lógica matemática en Kotlin con actividades interactivas.">
 <title>CodeQuest — Retos de Kotlin</title>
 <style>
 :root {
-  --bg:#090e1c;
-  --surface:#131b30;
-  --text:#eef3ff;
-  --muted:#9aa8c4;
-  --line:rgba(164,184,226,.15);
-  --cyan:#61e7e1;
-  --violet:#a78bfa;
-  --pink:#f08acb;
-  --green:#9be7b1;
+  --bg:#090e1c; --surface:#131b30; --text:#eef3ff; --muted:#9aa8c4;
+  --line:rgba(164,184,226,.15); --cyan:#61e7e1; --violet:#a78bfa;
+  --pink:#f08acb; --green:#9be7b1; --red:#ff9b9b;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
  margin:0;color:var(--text);
- background:
- radial-gradient(ellipse at 15% 0%,rgba(77,91,190,.22),transparent 34rem),
- radial-gradient(ellipse at 90% 15%,rgba(35,190,183,.12),transparent 30rem),
- var(--bg);
+ background:radial-gradient(ellipse at 15% 0%,rgba(77,91,190,.22),transparent 34rem),
+ radial-gradient(ellipse at 90% 15%,rgba(35,190,183,.12),transparent 30rem),var(--bg);
  font-family:Inter,system-ui,sans-serif;line-height:1.6
 }
 a{color:inherit;text-decoration:none}
 .container{width:min(1120px,calc(100% - 40px));margin:auto}
-.nav{
- display:flex;justify-content:space-between;align-items:center;
- padding:22px 0;border-bottom:1px solid var(--line)
-}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
 .brand{display:flex;gap:11px;align-items:center;font-weight:800}
-.brand-mark{
- width:38px;height:38px;display:grid;place-items:center;
- border-radius:12px;color:#07131b;font-weight:900;
- background:linear-gradient(135deg,var(--cyan),var(--violet))
-}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:#07131b;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--violet))}
 .nav-links{display:flex;gap:20px;color:var(--muted);font-size:.9rem}
 .nav-links a:hover{color:var(--cyan)}
-.hero{
- padding:85px 0 65px;
- display:grid;grid-template-columns:1.35fr .65fr;gap:45px;align-items:center
-}
-.eyebrow{
- display:inline-block;color:var(--cyan);font-size:.78rem;
- font-weight:800;letter-spacing:.12em;text-transform:uppercase;
- border:1px solid rgba(97,231,225,.24);
- background:rgba(97,231,225,.07);padding:7px 12px;border-radius:999px
-}
+.hero{padding:85px 0 65px;display:grid;grid-template-columns:1.35fr .65fr;gap:45px;align-items:center}
+.eyebrow{display:inline-block;color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(97,231,225,.24);background:rgba(97,231,225,.07);padding:7px 12px;border-radius:999px}
 h1{font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.065em;margin:22px 0}
-.gradient{
- background:linear-gradient(90deg,var(--cyan),#a9a0ff 65%,var(--pink));
- color:transparent;background-clip:text
-}
+.gradient{background:linear-gradient(90deg,var(--cyan),#a9a0ff 65%,var(--pink));color:transparent;background-clip:text}
 .hero-copy{max-width:650px;color:var(--muted);font-size:1.08rem}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{
- display:inline-flex;align-items:center;justify-content:center;
- border-radius:12px;padding:12px 18px;font-weight:750;
- border:1px solid var(--line);transition:.2s
-}
-.btn-primary{
- color:#07131b;background:linear-gradient(100deg,var(--cyan),#a7b4ff);border:0
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 18px;font-weight:750;border:1px solid var(--line);transition:.2s;cursor:pointer;font:inherit}
+.btn-primary{color:#07131b;background:linear-gradient(100deg,var(--cyan),#a7b4ff);border:0;font-weight:800}
 .btn:hover{transform:translateY(-2px)}
-.cover-card{
- margin-top:28px;padding:17px 19px;border-radius:16px;
- border:1px solid rgba(97,231,225,.2);
- background:linear-gradient(110deg,rgba(97,231,225,.08),rgba(167,139,250,.08));
- display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center
-}
+.cover-card{margin-top:28px;padding:17px 19px;border-radius:16px;border:1px solid rgba(97,231,225,.2);background:linear-gradient(110deg,rgba(97,231,225,.08),rgba(167,139,250,.08));display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
 .cover-label{color:var(--cyan);font-size:.7rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
 .cover-name{margin:5px 0 3px;font-weight:850}
 .cover-details{color:var(--muted);font-size:.82rem}
 .cover-code{color:var(--cyan);border:1px solid rgba(97,231,225,.25);padding:8px 11px;border-radius:10px}
-.hero-panel{
- padding:25px;border-radius:24px;overflow:hidden;
- border:1px solid var(--line);
- background:linear-gradient(145deg,#1b2744,#0f1628);
- box-shadow:0 22px 70px rgba(0,0,0,.28)
-}
+.hero-panel{padding:25px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#1b2744,#0f1628);box-shadow:0 22px 70px rgba(0,0,0,.28)}
 .panel-top{color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between}
-.terminal{
- margin-top:22px;padding:17px;border-radius:14px;
- background:#080d18;border:1px solid var(--line);
- font:.88rem/1.9 ui-monospace,monospace
-}
+.terminal{margin-top:22px;padding:17px;border-radius:14px;background:#080d18;border:1px solid var(--line);font:.88rem/1.9 ui-monospace,monospace}
 .dots{display:flex;gap:6px;margin-bottom:14px}
 .dots i{width:8px;height:8px;border-radius:50%;background:#52617c}
-.comment{color:#7889a9}
-.kw{color:var(--violet)}
-.str{color:var(--green)}
-.fn{color:var(--cyan)}
+.comment{color:#7889a9}.kw{color:var(--violet)}.str{color:var(--green)}.fn{color:var(--cyan)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .stat{background:rgba(255,255,255,.035);border:1px solid var(--line);padding:12px;border-radius:13px}
-.stat strong{display:block;font-size:1.3rem}
-.stat small{color:var(--muted);font-size:.72rem}
+.stat strong{display:block;font-size:1.3rem}.stat small{color:var(--muted);font-size:.72rem}
 section{padding:45px 0}
 .section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:25px}
 .section-kicker{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 h2{margin:5px 0 0;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.045em}
 .section-desc{color:var(--muted);max-width:490px;margin:0;font-size:.93rem}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.card{
- background:rgba(19,27,48,.82);border:1px solid var(--line);
- border-radius:19px;padding:22px;transition:.22s
-}
-.card:hover{transform:translateY(-4px);border-color:rgba(97,231,225,.38);box-shadow:0 22px 70px rgba(0,0,0,.28)}
+.card{background:rgba(19,27,48,.82);border:1px solid var(--line);border-radius:19px;padding:22px;transition:.22s}
+.card:hover{transform:translateY(-3px);border-color:rgba(97,231,225,.38);box-shadow:0 22px 70px rgba(0,0,0,.2)}
 .card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.number{
- width:39px;height:39px;display:grid;place-items:center;border-radius:12px;
- color:var(--cyan);background:rgba(97,231,225,.1);font-weight:850
-}
-.tag{
- color:#c8baff;background:rgba(167,139,250,.12);
- border:1px solid rgba(167,139,250,.2);padding:5px 9px;
- border-radius:999px;font-size:.72rem;font-weight:750
-}
+.number{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;color:var(--cyan);background:rgba(97,231,225,.1);font-weight:850}
+.tag{color:#c8baff;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.2);padding:5px 9px;border-radius:999px;font-size:.72rem;font-weight:750}
 .card h3{margin:18px 0 7px;font-size:1.24rem}
 .card p{color:var(--muted);margin:0;font-size:.91rem}
-.challenge{
- margin-top:17px;padding:13px 14px;border-radius:12px;
- background:rgba(255,255,255,.035);border-left:2px solid var(--cyan)
-}
+.challenge{margin-top:17px;padding:13px 14px;border-radius:12px;background:rgba(255,255,255,.035);border-left:2px solid var(--cyan)}
 .challenge b{display:block;font-size:.78rem;margin-bottom:4px}
 .challenge span{color:#b4c0d8;font-size:.84rem}
 .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.meta span{
- color:var(--muted);font-size:.72rem;
- border:1px solid var(--line);padding:4px 8px;border-radius:7px
-}
-.presentation{
- padding:24px;border-radius:20px;border:1px solid var(--line);
- background:linear-gradient(130deg,rgba(27,39,68,.78),rgba(15,22,40,.82))
-}
+.meta span{color:var(--muted);font-size:.72rem;border:1px solid var(--line);padding:4px 8px;border-radius:7px}
+.presentation{padding:24px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(130deg,rgba(27,39,68,.78),rgba(15,22,40,.82))}
 .presentation h3{margin:0 0 9px;font-size:1.15rem}
 .presentation p{margin:0;color:var(--muted);font-size:.92rem}
 .present-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
 .present-meta span{border:1px solid var(--line);color:#c5d0e7;border-radius:8px;padding:5px 9px;font-size:.75rem}
-.example{
- margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;
- padding:25px;border-radius:20px;border:1px dashed rgba(240,138,203,.42);
- background:linear-gradient(120deg,rgba(240,138,203,.08),rgba(167,139,250,.06))
-}
+.example{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:25px;border-radius:20px;border:1px dashed rgba(240,138,203,.42);background:linear-gradient(120deg,rgba(240,138,203,.08),rgba(167,139,250,.06))}
 .example h3{margin:13px 0 7px;font-size:1.35rem}
 .example p{color:var(--muted);margin:0;font-size:.9rem}
-.example-code{
- align-self:center;padding:17px;border-radius:13px;background:#080d18;
- border:1px solid var(--line);font:.83rem/1.8 ui-monospace,monospace;color:#b8c7e5
-}
+.example-code{align-self:center;padding:17px;border-radius:13px;background:#080d18;border:1px solid var(--line);font:.83rem/1.8 ui-monospace,monospace;color:#b8c7e5}
 .good{color:var(--green)}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .about-box{padding:22px;border:1px solid var(--line);background:var(--surface);border-radius:18px}
-.about-box h3{margin:0 0 8px}
-.about-box p{margin:0;color:var(--muted);font-size:.9rem}
+.about-box h3{margin:0 0 8px}.about-box p{margin:0;color:var(--muted);font-size:.9rem}
+.practice{margin-top:19px;padding:17px;border:1px solid rgba(97,231,225,.18);border-radius:14px;background:rgba(5,12,25,.48)}
+.practice-title{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px}
+.practice p{font-size:.85rem;margin:0 0 12px;color:var(--muted)}
+.practice label{display:block;font-size:.8rem;font-weight:700;margin:10px 0 5px;color:#dce6fa}
+.practice input,.practice select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#0b1324;color:var(--text);font:inherit;outline:none}
+.practice input:focus,.practice select:focus{border-color:var(--cyan)}
+.practice .btn{margin-top:12px;padding:9px 14px;font-size:.85rem;background:rgba(97,231,225,.12);color:var(--cyan);border-color:rgba(97,231,225,.25)}
+.feedback{display:none;margin-top:12px;padding:10px 12px;border-radius:9px;font-size:.85rem}
+.feedback.show{display:block}
+.feedback.success{background:rgba(80,190,125,.12);color:var(--green);border:1px solid rgba(80,190,125,.25)}
+.feedback.error{background:rgba(255,110,110,.1);color:#ffaaaa;border:1px solid rgba(255,110,110,.22)}
 footer{margin-top:45px;border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:.82rem}
 .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 code{color:var(--cyan);font-family:ui-monospace,monospace}
-@media(max-width:760px){
- .hero{grid-template-columns:1fr;padding-top:55px}
- .section-head{display:block}
- .section-desc{margin-top:10px}
- .grid,.example,.about{grid-template-columns:1fr}
-}
-@media(max-width:430px){
- .container{width:calc(100% - 28px)}
- .nav-links{gap:10px;font-size:.75rem}
- .hero{padding-top:45px}
- .stats{gap:6px}
- .stat{padding:9px}
-}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:55px}.section-head{display:block}.section-desc{margin-top:10px}.grid,.example,.about{grid-template-columns:1fr}}
+@media(max-width:430px){.container{width:calc(100% - 28px)}.nav-links{gap:10px;font-size:.75rem}.hero{padding-top:45px}.stats{gap:6px}.stat{padding:9px}}
 </style>
 </head>
 <body>
-
 <header class="container">
 <nav class="nav">
-<a class="brand" href="#inicio">
-<span class="brand-mark">&lt;/&gt;</span>
-<span>CodeQuest<span style="color:var(--cyan)">.</span></span>
-</a>
-<div class="nav-links">
-<a href="#presentacion">Presentación</a>
-<a href="#retos">Retos</a>
-<a href="#ejemplo">Ejemplo extra</a>
-</div>
+<a class="brand" href="#inicio"><span class="brand-mark">&lt;/&gt;</span><span>CodeQuest<span style="color:var(--cyan)">.</span></span></a>
+<div class="nav-links"><a href="#presentacion">Presentación</a><a href="#retos">Retos</a><a href="#ejemplo">Ejemplo extra</a></div>
 </nav>
 </header>
 
@@ -196,174 +111,257 @@ code{color:var(--cyan);font-family:ui-monospace,monospace}
 <div>
 <span class="eyebrow">Proyecto académico · Lógica Matemática</span>
 <h1>Pequeños retos.<br><span class="gradient">Grandes soluciones.</span></h1>
-<p class="hero-copy">
-Una colección de ejercicios de lógica y programación resueltos en Kotlin.
-Cada reto propone un problema distinto y pone a prueba conceptos como funciones,
-arreglos, matrices, fechas y programación asíncrona.
-</p>
-
-<div class="cover-card">
-<div>
-<div class="cover-label">Presentado por</div>
-<div class="cover-name">Kevin Wilfrido Chavez Hernandez</div>
-<div class="cover-details">Lógica Matemática · IEU · Villahermosa</div>
+<p class="hero-copy">Una colección de ejercicios de lógica y programación en Kotlin. Lee cada reto, intenta resolver la actividad y comprueba tu respuesta directamente en esta página.</p>
+<div class="cover-card"><div><div class="cover-label">Presentado por</div><div class="cover-name">Kevin Wilfrido Chavez Hernandez</div><div class="cover-details">Lógica Matemática · IEU · Villahermosa</div></div><div class="cover-code">K015</div></div>
+<div class="hero-actions"><a class="btn btn-primary" href="#retos">Comenzar a practicar ↓</a><a class="btn" href="https://github.com/" target="_blank" rel="noopener">Mi GitHub ↗</a></div>
 </div>
-<div class="cover-code">K015</div>
-</div>
-
-<div class="hero-actions">
-<a class="btn btn-primary" href="#retos">Explorar los retos ↓</a>
-<a class="btn" href="https://github.com/" target="_blank">Mi GitHub ↗</a>
-</div>
-</div>
-
 <aside class="hero-panel">
 <div class="panel-top"><span>kotlin_challenges.kt</span><span>● ● ●</span></div>
-<div class="terminal">
-<div class="dots"><i></i><i></i><i></i></div>
-<div class="comment">// Aprender resolviendo problemas</div>
-<div><span class="kw">fun</span> <span class="fn">resolverRetos</span>() {</div>
-<div>&nbsp;&nbsp;<span class="kw">val</span> lenguaje = <span class="str">"Kotlin"</span></div>
-<div>&nbsp;&nbsp;<span class="kw">val</span> practica = <span class="str">"constante"</span></div>
-<div>&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"¡A seguir aprendiendo!"</span></div>
-<div>}</div>
-</div>
-<div class="stats">
-<div class="stat"><strong>06</strong><small>Retos resueltos</small></div>
-<div class="stat"><strong>01</strong><small>Lenguaje</small></div>
-<div class="stat"><strong>∞</strong><small>Aprendizaje</small></div>
-</div>
+<div class="terminal"><div class="dots"><i></i><i></i><i></i></div><div class="comment">// Aprender resolviendo problemas</div><div><span class="kw">fun</span> <span class="fn">resolverRetos</span>() {</div><div>&nbsp;&nbsp;<span class="kw">val</span> lenguaje = <span class="str">"Kotlin"</span></div><div>&nbsp;&nbsp;<span class="kw">val</span> practica = <span class="str">"constante"</span></div><div>&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"¡A seguir aprendiendo!"</span></div><div>}</div></div>
+<div class="stats"><div class="stat"><strong>06</strong><small>Retos principales</small></div><div class="stat"><strong>07</strong><small>Actividades</small></div><div class="stat"><strong>∞</strong><small>Aprendizaje</small></div></div>
 </aside>
 </section>
 
 <section class="container" id="presentacion">
 <article class="presentation">
-<div class="section-kicker">Presentación del proyecto</div>
-<h3>Retos de lógica y programación</h3>
-<p>
-Este proyecto reúne una serie de desafíos prácticos desarrollados como parte de la materia
-de Lógica Matemática. El objetivo es aplicar el razonamiento lógico y los fundamentos de
-programación para analizar problemas, diseñar soluciones y poner en práctica conceptos
-del lenguaje Kotlin.
-</p>
-<div class="present-meta">
-<span>Alumno: Kevin Wilfrido Chavez Hernandez</span>
-<span>Institución: IEU</span>
-<span>Campus: Villahermosa</span>
-<span>Grupo: K015</span>
-</div>
+<div class="section-kicker">Presentación del proyecto</div><h3>Retos de lógica y programación</h3>
+<p>Este proyecto reúne desafíos prácticos desarrollados como parte de la materia de Lógica Matemática. El objetivo es aplicar el razonamiento lógico y los fundamentos de programación para analizar problemas y practicar conceptos de Kotlin. También incluye pequeñas actividades para que el visitante intente resolverlos.</p>
+<div class="present-meta"><span>Alumno: Kevin Wilfrido Chavez Hernandez</span><span>Institución: IEU</span><span>Campus: Villahermosa</span><span>Grupo: K015</span></div>
 </article>
 </section>
 
 <section class="container" id="retos">
-<div class="section-head">
-<div>
-<div class="section-kicker">Colección principal</div>
-<h2>Retos resueltos</h2>
-</div>
-<p class="section-desc">Seis ejercicios trabajados paso a paso. Cada reto presenta un problema distinto y una habilidad de programación.</p>
-</div>
-
+<div class="section-head"><div><div class="section-kicker">Colección principal</div><h2>Retos y actividades</h2></div><p class="section-desc">Primero lee el problema y después intenta la actividad. No necesitas instalar ningún programa: puedes practicar desde esta misma página.</p></div>
 <div class="grid">
 
 <article class="card">
 <div class="card-top"><span class="number">01</span><span class="tag">Fechas y tiempo</span></div>
 <h3>Diferencia entre dos fechas</h3>
 <p>Calcular cuántos días hay entre dos fechas recibidas como texto con el formato <code>dd/MM/yyyy</code>.</p>
-<div class="challenge"><b>EL RETO</b><span>Validar ambas fechas, calcular la diferencia absoluta y lanzar una excepción si alguna fecha no es correcta.</span></div>
-<div class="meta"><span>String</span><span>LocalDate</span><span>Excepciones</span></div>
+<div class="challenge"><b>EL RETO</b><span>Validar ambas fechas, calcular la diferencia absoluta y detectar fechas incorrectas.</span></div>
+<div class="meta"><span>String</span><span>LocalDate</span><span>Validaciones</span></div>
+<div class="practice">
+<div class="practice-title">✍️ Ahora inténtalo tú</div><p>Escribe dos fechas. Usa el formato día/mes/año, por ejemplo 01/12/2026.</p>
+<label for="fecha1">Primera fecha</label><input id="fecha1" type="text" placeholder="01/12/2026">
+<label for="fecha2">Segunda fecha</label><input id="fecha2" type="text" placeholder="04/12/2026">
+<button class="btn" onclick="calcularFechas()">Comprobar diferencia</button><div class="feedback" id="resultado-fechas" aria-live="polite"></div>
+</div>
 </article>
 
 <article class="card">
 <div class="card-top"><span class="number">02</span><span class="tag">Cadenas de texto</span></div>
 <h3>Mayúscula al inicio de cada palabra</h3>
 <p>Recibir una cadena de texto y convertir la primera letra de cada palabra a mayúscula.</p>
-<div class="challenge"><b>EL RETO</b><span>Recorrer el texto carácter por carácter, detectar cuándo empieza una palabra y evitar métodos que resuelvan todo directamente.</span></div>
+<div class="challenge"><b>EL RETO</b><span>Recorrer el texto, detectar cuándo empieza una palabra y cambiar su primera letra.</span></div>
 <div class="meta"><span>String</span><span>Bucles</span><span>Caracteres</span></div>
+<div class="practice">
+<div class="practice-title">✍️ Ahora inténtalo tú</div><p>Escribe una oración. La página pondrá en mayúscula la primera letra de cada palabra.</p>
+<label for="oracion">Tu oración</label><input id="oracion" type="text" placeholder="hoy estoy aprendiendo kotlin">
+<button class="btn" onclick="capitalizarTexto()">Transformar texto</button><div class="feedback" id="resultado-texto" aria-live="polite"></div>
+</div>
 </article>
 
 <article class="card">
 <div class="card-top"><span class="number">03</span><span class="tag">Condicionales y arreglos</span></div>
 <h3>Carrera de obstáculos</h3>
 <p>Simular el recorrido de un atleta que debe correr en el suelo y saltar cuando encuentra una valla.</p>
-<div class="challenge"><b>EL RETO</b><span>Comparar cada acción con su tramo de pista. Si la acción es incorrecta, marcar el error con <code>x</code> o <code>/</code> y devolver si completó el recorrido.</span></div>
+<div class="challenge"><b>EL RETO</b><span>Elegir la acción correcta para cada tramo: correr en suelo o saltar una valla.</span></div>
 <div class="meta"><span>Array</span><span>String</span><span>Condicionales</span></div>
+<div class="practice">
+<div class="practice-title">✍️ Ahora inténtalo tú</div><p>En esta pista hay suelo, valla y suelo. Elige la acción correcta para cada parte.</p>
+<label for="accion1">Parte 1 · Suelo</label><select id="accion1"><option value="">Elige una acción</option><option value="run">Correr</option><option value="jump">Saltar</option></select>
+<label for="accion2">Parte 2 · Valla</label><select id="accion2"><option value="">Elige una acción</option><option value="run">Correr</option><option value="jump">Saltar</option></select>
+<label for="accion3">Parte 3 · Suelo</label><select id="accion3"><option value="">Elige una acción</option><option value="run">Correr</option><option value="jump">Saltar</option></select>
+<button class="btn" onclick="revisarCarrera()">Revisar recorrido</button><div class="feedback" id="resultado-carrera" aria-live="polite"></div>
+</div>
 </article>
 
 <article class="card">
 <div class="card-top"><span class="number">04</span><span class="tag">Matrices y lógica</span></div>
 <h3>Analizador de tres en raya</h3>
 <p>Analizar un tablero de 3×3 con <code>X</code>, <code>O</code> y casillas vacías para determinar el resultado.</p>
-<div class="challenge"><b>EL RETO</b><span>Revisar filas, columnas y diagonales; validar la cantidad de símbolos y detectar tableros imposibles o con dos ganadores.</span></div>
+<div class="challenge"><b>EL RETO</b><span>Revisar filas, columnas y diagonales para descubrir si alguien ganó.</span></div>
 <div class="meta"><span>Matrices</span><span>Bucles</span><span>Validaciones</span></div>
+<div class="practice">
+<div class="practice-title">✍️ Ahora inténtalo tú</div><p>Observa esta fila. ¿Qué símbolo completa una línea ganadora?</p>
+<div style="display:flex;gap:8px;margin:10px 0;font-size:1.4rem;font-weight:900">
+<span style="background:#202d49;border:1px solid var(--line);border-radius:9px;padding:9px 17px">X</span>
+<span style="background:#202d49;border:1px solid var(--line);border-radius:9px;padding:9px 17px">X</span>
+<span style="background:#202d49;border:1px solid var(--line);border-radius:9px;padding:9px 17px">?</span>
+</div>
+<label for="ganador">¿Qué símbolo falta?</label><select id="ganador"><option value="">Elige una respuesta</option><option value="X">X</option><option value="O">O</option></select>
+<button class="btn" onclick="revisarTresEnRaya()">Comprobar respuesta</button><div class="feedback" id="resultado-tablero" aria-live="polite"></div>
+</div>
 </article>
 
 <article class="card">
 <div class="card-top"><span class="number">05</span><span class="tag">Conversión de unidades</span></div>
 <h3>Convertidor a milisegundos</h3>
-<p>Recibir días, horas, minutos y segundos como números enteros y convertir todo a milisegundos.</p>
-<div class="challenge"><b>EL RETO</b><span>Transformar cada unidad con su equivalencia y sumar los resultados usando un tipo numérico que soporte cantidades grandes.</span></div>
+<p>Recibir una cantidad de segundos y convertirla a milisegundos. Recuerda que un segundo equivale a 1,000 milisegundos.</p>
+<div class="challenge"><b>EL RETO</b><span>Multiplicar los segundos por 1,000 y mostrar el resultado.</span></div>
 <div class="meta"><span>Int</span><span>Long</span><span>Operaciones</span></div>
+<div class="practice">
+<div class="practice-title">✍️ Ahora inténtalo tú</div><p>Escribe una cantidad de segundos y calcula su equivalente.</p>
+<label for="segundos">Segundos</label><input id="segundos" type="number" min="0" step="1" placeholder="Ej. 10">
+<button class="btn" onclick="convertirSegundos()">Convertir a milisegundos</button><div class="feedback" id="resultado-segundos" aria-live="polite"></div>
+</div>
 </article>
 
 <article class="card">
 <div class="card-top"><span class="number">06</span><span class="tag">Asincronía</span></div>
 <h3>Suma con espera asíncrona</h3>
-<p>Sumar dos números y entregar el resultado después de una cantidad de segundos indicada.</p>
-<div class="challenge"><b>EL RETO</b><span>Usar corrutinas para esperar sin bloquear el hilo y permitir que varias sumas se ejecuten al mismo tiempo.</span></div>
+<p>Sumar dos números y entregar el resultado después de una pequeña espera.</p>
+<div class="challenge"><b>EL RETO</b><span>Entender que una tarea puede esperar un momento antes de mostrar su resultado.</span></div>
 <div class="meta"><span>Corrutinas</span><span>Suspensión</span><span>async / await</span></div>
+<div class="practice">
+<div class="practice-title">✍️ Ahora inténtalo tú</div><p>Escribe dos números. La página esperará dos segundos antes de mostrar la suma.</p>
+<label for="numeroA">Primer número</label><input id="numeroA" type="number" placeholder="Ej. 8">
+<label for="numeroB">Segundo número</label><input id="numeroB" type="number" placeholder="Ej. 5">
+<button class="btn" id="btn-suma" onclick="sumarConEspera()">Realizar suma</button><div class="feedback" id="resultado-suma" aria-live="polite"></div>
+</div>
 </article>
-
 </div>
 </section>
 
 <section class="container" id="ejemplo">
-<div class="section-head">
-<div><div class="section-kicker">Reto de muestra</div><h2>Un problema diferente</h2></div>
-<p class="section-desc">Un ejemplo adicional para mostrar otros desafíos de lógica. No forma parte de los seis ejercicios principales.</p>
-</div>
-
+<div class="section-head"><div><div class="section-kicker">Reto de muestra</div><h2>Un problema diferente</h2></div><p class="section-desc">Un ejemplo adicional para practicar comparación de cadenas de texto.</p></div>
 <article class="example">
-<div>
-<span class="tag">Ejemplo · Cadenas de texto</span>
-<h3>Esto no es un anagrama</h3>
-<p>Crear una función que reciba dos palabras y determine si contienen exactamente las mismas letras, sin importar el orden. Por ejemplo, <code>roma</code> y <code>amor</code> sí son anagramas, pero <code>casa</code> y <code>caso</code> no.</p>
-<div class="meta"><span>Comparación</span><span>Strings</span><span>Ordenamiento</span></div>
-</div>
-<div class="example-code">
-<div>// Ejemplos de prueba</div>
-<div>sonAnagramas(<span class="good">"roma"</span>, <span class="good">"amor"</span>)</div>
-<div class="good">→ true</div>
-<br>
-<div>sonAnagramas(<span class="good">"casa"</span>, <span class="good">"caso"</span>)</div>
-<div class="good">→ false</div>
+<div><span class="tag">Ejemplo · Cadenas de texto</span><h3>Esto no es un anagrama</h3>
+<p>Dos palabras son anagramas si tienen las mismas letras, aunque estén en diferente orden. Por ejemplo, <code>roma</code> y <code>amor</code> sí son anagramas.</p>
+<div class="meta"><span>Comparación</span><span>Strings</span><span>Ordenamiento</span></div></div>
+<div class="practice" style="margin:0">
+<div class="practice-title">✍️ Prueba con tus palabras</div>
+<label for="palabra1">Primera palabra</label><input id="palabra1" type="text" placeholder="roma">
+<label for="palabra2">Segunda palabra</label><input id="palabra2" type="text" placeholder="amor">
+<button class="btn" onclick="comprobarAnagrama()">¿Son anagramas?</button><div class="feedback" id="resultado-anagrama" aria-live="polite"></div>
 </div>
 </article>
 </section>
 
 <section class="container" id="acerca">
-<div class="section-head">
-<div><div class="section-kicker">Sobre este repositorio</div><h2>Practicar para mejorar</h2></div>
-</div>
+<div class="section-head"><div><div class="section-kicker">Sobre este repositorio</div><h2>Practicar para mejorar</h2></div></div>
 <div class="about">
-<div class="about-box">
-<h3>¿Qué encontrarás aquí?</h3>
-<p>Ejercicios de programación enfocados en desarrollar el pensamiento lógico, practicar Kotlin y aprender a resolver situaciones usando diferentes herramientas del lenguaje.</p>
-</div>
-<div class="about-box">
-<h3>Tecnologías</h3>
-<p><strong>Kotlin</strong> para la resolución de los retos y <strong>HTML + CSS</strong> para presentar esta colección en una página web adaptable a computadoras y dispositivos móviles.</p>
-</div>
+<div class="about-box"><h3>¿Qué encontrarás aquí?</h3><p>Ejercicios de programación enfocados en desarrollar el pensamiento lógico, practicar Kotlin y aprender a resolver situaciones usando diferentes herramientas del lenguaje.</p></div>
+<div class="about-box"><h3>Tecnologías</h3><p><strong>Kotlin</strong> para la resolución de los retos y <strong>HTML, CSS y JavaScript</strong> para presentar las actividades interactivas en el navegador.</p></div>
 </div>
 </section>
 </main>
 
-<footer>
-<div class="container footer-inner">
-<span>Kevin Wilfrido Chavez Hernandez · IEU · K015</span>
-<span>Hecho para aprender, practicar y seguir mejorando.</span>
-</div>
-</footer>
+<footer><div class="container footer-inner"><span>Kevin Wilfrido Chavez Hernandez · IEU · K015</span><span>Hecho para aprender, practicar y seguir mejorando.</span></div></footer>
 
+<script>
+// Muestra un mensaje debajo de cada actividad.
+function mostrarMensaje(id, mensaje, correcto) {
+  const elemento = document.getElementById(id);
+  elemento.textContent = mensaje;
+  elemento.className = "feedback show " + (correcto ? "success" : "error");
+}
+
+// Convierte una fecha dd/MM/yyyy en una fecha válida.
+function leerFecha(texto) {
+  const partes = texto.trim().split("/");
+  if (partes.length !== 3) return null;
+  const [dia, mes, anio] = partes.map(Number);
+  if (!Number.isInteger(dia) || !Number.isInteger(mes) || !Number.isInteger(anio)) return null;
+  if (anio < 1 || mes < 1 || mes > 12 || dia < 1) return null;
+  const fecha = new Date(Date.UTC(anio, mes - 1, dia));
+  if (fecha.getUTCFullYear() !== anio || fecha.getUTCMonth() !== mes - 1 || fecha.getUTCDate() !== dia) return null;
+  return fecha;
+}
+
+function calcularFechas() {
+  const a = leerFecha(document.getElementById("fecha1").value);
+  const b = leerFecha(document.getElementById("fecha2").value);
+  if (!a || !b) {
+    mostrarMensaje("resultado-fechas", "Revisa las fechas. Escríbelas como dd/MM/yyyy, por ejemplo 04/12/2026.", false);
+    return;
+  }
+  const dias = Math.abs(b.getTime() - a.getTime()) / 86400000;
+  mostrarMensaje("resultado-fechas", "¡Correcto! Entre las dos fechas hay " + dias + " día(s).", true);
+}
+
+// Pone en mayúscula la primera letra de cada palabra.
+function capitalizarTexto() {
+  const texto = document.getElementById("oracion").value.trim();
+  if (!texto) {
+    mostrarMensaje("resultado-texto", "Primero escribe una oración para transformarla.", false);
+    return;
+  }
+  const resultado = texto.toLowerCase().replace(/(^|\s)(\p{L})/gu, (coincidencia, espacio, letra) => espacio + letra.toUpperCase());
+  mostrarMensaje("resultado-texto", "Resultado: " + resultado, true);
+}
+
+// Comprueba las acciones necesarias para completar la pista.
+function revisarCarrera() {
+  const acciones = [
+    document.getElementById("accion1").value,
+    document.getElementById("accion2").value,
+    document.getElementById("accion3").value
+  ];
+  if (acciones.some(a => !a)) {
+    mostrarMensaje("resultado-carrera", "Selecciona una acción en las tres partes de la pista.", false);
+    return;
+  }
+  const correcto = acciones[0] === "run" && acciones[1] === "jump" && acciones[2] === "run";
+  mostrarMensaje("resultado-carrera", correcto ? "¡Muy bien! Completaste la pista sin chocar." : "Todavía no. Recuerda: en el suelo debes correr y para pasar la valla debes saltar.", correcto);
+}
+
+// En esta fila hay dos X; la tercera casilla debe ser X para completar la línea.
+function revisarTresEnRaya() {
+  const respuesta = document.getElementById("ganador").value;
+  if (!respuesta) {
+    mostrarMensaje("resultado-tablero", "Selecciona X u O antes de comprobar.", false);
+    return;
+  }
+  mostrarMensaje("resultado-tablero", respuesta === "X" ? "¡Correcto! Tres X seguidas forman una línea ganadora." : "No exactamente. Para completar la fila, los tres símbolos deben ser iguales.", respuesta === "X");
+}
+
+// Un segundo equivale a mil milisegundos.
+function convertirSegundos() {
+  const campo = document.getElementById("segundos");
+  const valor = campo.value;
+  const numero = Number(valor);
+  if (valor.trim() === "" || !Number.isFinite(numero) || numero < 0) {
+    mostrarMensaje("resultado-segundos", "Escribe un número válido de segundos (cero o mayor).", false);
+    return;
+  }
+  mostrarMensaje("resultado-segundos", numero.toLocaleString("es-MX") + " segundo(s) equivalen a " + (numero * 1000).toLocaleString("es-MX") + " milisegundos.", true);
+}
+
+// Simula una tarea que termina después de dos segundos.
+async function sumarConEspera() {
+  const campoA = document.getElementById("numeroA").value;
+  const campoB = document.getElementById("numeroB").value;
+  const a = Number(campoA), b = Number(campoB);
+  const boton = document.getElementById("btn-suma");
+  if (campoA.trim() === "" || campoB.trim() === "" || !Number.isFinite(a) || !Number.isFinite(b)) {
+    mostrarMensaje("resultado-suma", "Escribe los dos números antes de continuar.", false);
+    return;
+  }
+  boton.disabled = true;
+  boton.textContent = "Calculando...";
+  mostrarMensaje("resultado-suma", "La tarea está en espera... un momento.", true);
+  await new Promise(resolve => setTimeout(resolve, 2000));
+  mostrarMensaje("resultado-suma", "¡Listo! La suma de " + a + " + " + b + " es " + (a + b) + ".", true);
+  boton.disabled = false;
+  boton.textContent = "Realizar suma";
+}
+
+// Compara las letras sin tomar en cuenta mayúsculas ni espacios.
+function comprobarAnagrama() {
+  const a = document.getElementById("palabra1").value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const b = document.getElementById("palabra2").value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  if (!a || !b) {
+    mostrarMensaje("resultado-anagrama", "Escribe las dos palabras para compararlas.", false);
+    return;
+  }
+  const ordenar = texto => Array.from(texto).sort().join("");
+  const sonIguales = ordenar(a) === ordenar(b);
+  mostrarMensaje("resultado-anagrama", sonIguales ? "¡Sí! Las palabras son anagramas." : "No son anagramas. Intenta con otras palabras.", sonIguales);
+}
+</script>
 </body>
 </html>
+```[cite: 1]
+
+*(Nota: en el bloque `<script>` corregí las dobles barras invertidas `\\s`, `\\p{L}` y `\\p{N}` de las expresiones regulares para que funcionen tal como se esperan en JavaScript).*[cite: 1] ¿Quieres hacerle algún ajuste o agregar algo más?
